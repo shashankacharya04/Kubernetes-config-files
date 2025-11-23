@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo
+  labels:
+    app: todo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo
+  template:
+    metadata:
+      labels:
+        app: todo
+    spec:
+      containers:
+      - name: todo
+        image: shashankacharya/todo:v1
+        ports:
+        - containerPort: 5173
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: todo-service
+spec:
+  selector:
+    app: todo
+  #type: LoadBalancer #commented because ingress has to run on cluster IP and not loadbalancer
+  ports:
+  -  name: http
+     protocol: TCP   
+     port: 5173
+     targetPort: 5173
+     #nodePort: 31000   #commented because ingress has to run on cluster IP and not loadbalancer
